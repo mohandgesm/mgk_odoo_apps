@@ -17,6 +17,7 @@ own when both are present.
   multi-company database prints its own.
 """,
     'author': 'Mohand GK',
+    'support': 'mohandgesm8420@gmail.com',
     'license': 'OPL-1',
     'depends': ['mgk_white_label', 'point_of_sale'],
     'data': [

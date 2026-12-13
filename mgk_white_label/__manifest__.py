@@ -32,6 +32,7 @@ Every switch can be turned off from Settings, and everything is translated to
 Arabic.
 """,
     'author': 'Mohand GK',
+    'support': 'mohandgesm8420@gmail.com',
     'license': 'OPL-1',
     'price': 9.0,
     'currency': 'EUR',
