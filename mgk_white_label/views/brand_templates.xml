@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        The brand itself: the company's brand name, its link, colour and
+        animation. Every page that says "Powered by" calls this one template,
+        so the brand looks the same on the login page, the portal and the
+        website. `res_company` is set by QWeb on every render: the company of
+        the request, which is the website's company when Website is installed.
+    -->
+    <template id="brand_mark" name="White Label: Brand">
+        <!-- res_company is missing under minimal_qcontext: render the name
+             core would have shown rather than crash the whole page. -->
+        <t t-if="res_company">
+            <t t-set="wl_brand" t-value="res_company._wl_brand()"/>
+            <t t-set="wl_classes" t-value="'o_wl_brand o_wl_anim_%s' % wl_brand['animation']"/>
+            <!-- Kept on one line: whitespace between the letters of the wave
+                 would render as gaps inside the brand. A chunk is a letter, or
+                 a word in a script whose letters join. -->
+            <t t-set="wl_content"><t t-if="wl_brand['animation'] == 'wave'"><t t-foreach="wl_brand['chunks']" t-as="wl_char"><span class="o_wl_char" t-attf-style="--wl-i: #{wl_char_index}" t-esc="wl_char"/></t></t><t t-else="" t-esc="wl_brand['label']"/></t>
+            <a t-if="wl_brand['url']" t-att-href="wl_brand['url']" target="_blank" rel="noopener noreferrer" dir="auto"
+               t-att-class="wl_classes" t-att-style="wl_brand['style']" t-out="wl_content"/>
+            <span t-else="" dir="auto" t-att-class="wl_classes" t-att-style="wl_brand['style']" t-out="wl_content"/>
+        </t>
+        <t t-else="">Odoo</t>
+    </template>
+
+    <!-- Browser tab: the brand as the title and the company favicon. -->
+    <template id="web_layout_brand" inherit_id="web.layout" name="White Label: Tab Title and Favicon">
+        <xpath expr="//head/title" position="before">
+            <t t-set="wl_head" t-value="res_company and res_company._wl_head() or {}"/>
+        </xpath>
+        <xpath expr="//head/title" position="attributes">
+            <attribute name="t-esc">title or wl_head.get('title') or 'Odoo'</attribute>
+        </xpath>
+        <xpath expr="//head/link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or wl_head.get('favicon') or '/web/static/img/favicon.ico'</attribute>
+        </xpath>
+    </template>
+
+    <!--
+        Login footer: "Powered by <brand>", and the "Manage Databases" link
+        only for visitors in developer mode (?debug=1), so it stays out of
+        sight of regular users while administrators can still reach it.
+    -->
+    <template id="login_layout_brand" inherit_id="web.login_layout" name="White Label: Login Footer">
+        <xpath expr="//div[hasclass('card-body')]/div[@t-if='not disable_footer']" position="replace">
+            <div class="o_wl_login_footer text-center small mt-4 pt-3 border-top" t-if="not disable_footer">
+                <t t-if="not disable_database_manager and request and request.session.debug">
+                    <a class="border-end pe-2 me-1" href="/web/database/manager">Manage Databases</a>
+                </t>
+                <span class="o_wl_powered">Powered by <t t-call="mgk_white_label.brand_mark"/></span>
+            </div>
+        </xpath>
+    </template>
+
+    <!--
+        Drop the "Log in as superuser" button. It only shows in developer mode,
+        but it is a one-click way into an unaudited superuser session.
+    -->
+    <template id="login_no_superuser" inherit_id="web.login" name="White Label: No Superuser Login">
+        <!-- The button carries the /web/become redirect, but @value is a
+             translated attribute and cannot be used as a selector, so the
+             developer-mode block around it is matched instead. -->
+        <xpath expr="//div[hasclass('oe_login_buttons')]/t[@t-if='debug']" position="replace"/>
+    </template>
+
+    <!--
+        Portal, website and survey footers all build their line from this
+        template: core's translated "Powered by %s%s" with the Odoo badge in
+        the first slot and an odoo.com advertisement ("Create a free website",
+        "The #1 Open Source eCommerce") in the second. The badge becomes the
+        brand and the advertisement is dropped.
+    -->
+    <template id="brand_promotion_message_brand" inherit_id="web.brand_promotion_message"
+              name="White Label: Powered By Message">
+        <xpath expr="//t[@t-set='odoo_logo']" position="replace">
+            <t t-set="odoo_logo"><t t-call="mgk_white_label.brand_mark"/></t>
+        </xpath>
+        <xpath expr="//t[@t-out]" position="attributes">
+            <attribute name="t-out">final_message % (odoo_logo, '')</attribute>
+        </xpath>
+    </template>
+
+    <!--
+        The side panel of every portal document (invoice, order, quotation)
+        has its own hard-coded "Powered by" and Odoo logo. Route it through the
+        same message as the footer.
+    -->
+    <template id="portal_record_sidebar_brand" inherit_id="portal.portal_record_sidebar"
+              name="White Label: Portal Sidebar">
+        <xpath expr="//div[@id='sidebar_content']/div[hasclass('text-muted')]" position="replace">
+            <div class="d-none d-lg-block mt-5 small text-center text-muted">
+                <t t-call="web.brand_promotion_message">
+                    <t t-set="_message"/>
+                    <t t-set="_utm_medium" t-valuef="portal"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

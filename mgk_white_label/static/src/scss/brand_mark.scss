@@ -1,0 +1,129 @@
+// The brand shown as "Powered by <brand>".
+//
+// Loaded in both the frontend bundle (login, portal, website) and the backend
+// one (the live preview in Settings), so it only uses plain CSS and no
+// bundle-specific SCSS variables.
+//
+// --wl-color: the brand colour, unset = the surrounding text colour.
+// --wl-len:   number of characters, set by the server for the typewriter steps.
+// --wl-i:     index of a letter (or a word) in the wave.
+
+.o_wl_brand {
+    display: inline-block;
+    color: var(--wl-color, inherit);
+    font-weight: 600;
+    text-decoration: none;
+    // The brand is short: never let an animation wrap it onto two lines.
+    white-space: nowrap;
+
+    &:is(a):hover,
+    &:is(a):focus-visible {
+        text-decoration: underline;
+    }
+}
+
+// -- Fade In ---------------------------------------------------------------
+.o_wl_anim_fade {
+    animation: o_wl_fade 1.2s ease-out both;
+}
+
+@keyframes o_wl_fade {
+    from { opacity: 0; transform: translateY(.35em); }
+    to   { opacity: 1; transform: none; }
+}
+
+// -- Shimmer: a band of light sweeps across the text -------------------------
+.o_wl_anim_shimmer {
+    background-image: linear-gradient(100deg,
+        var(--wl-color, currentColor) 40%,
+        rgba(255, 255, 255, .85) 50%,
+        var(--wl-color, currentColor) 60%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: o_wl_shimmer 2.8s linear infinite;
+}
+
+@keyframes o_wl_shimmer {
+    from { background-position: 100% 0; }
+    to   { background-position: 0 0; }
+}
+
+// -- Glow: a soft pulse of light around the letters --------------------------
+.o_wl_anim_glow {
+    animation: o_wl_glow 2.4s ease-in-out infinite;
+}
+
+@keyframes o_wl_glow {
+    0%, 100% { text-shadow: 0 0 0 transparent; }
+    50%      { text-shadow: 0 0 .45em var(--wl-color, currentColor); }
+}
+
+// -- Typewriter: the brand is revealed one character at a time ---------------
+// Revealed by clipping rather than by width, so it works with any font and
+// any script; the clip opens from the start of the line in either direction.
+.o_wl_anim_typewriter {
+    animation: o_wl_type 2.4s steps(var(--wl-len, 8), end) .3s infinite;
+}
+
+// The brand carries dir="auto", so its direction is that of its own text: an
+// Arabic brand is typed from the right, a Latin one from the left, whatever
+// the language of the page around it.
+.o_wl_anim_typewriter:dir(rtl) {
+    animation-name: o_wl_type_rtl;
+}
+
+@keyframes o_wl_type {
+    0%       { clip-path: inset(0 100% 0 0); }
+    60%, 90% { clip-path: inset(0 0 0 0); }
+    100%     { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes o_wl_type_rtl {
+    0%       { clip-path: inset(0 0 0 100%); }
+    60%, 90% { clip-path: inset(0 0 0 0); }
+    100%     { clip-path: inset(0 0 0 0); }
+}
+
+// -- Wave: each letter (each word in a joined script) rises in turn ----------
+.o_wl_anim_wave .o_wl_char {
+    display: inline-block;
+    // A space chunk keeps its width once it becomes an inline-block.
+    white-space: pre;
+    animation: o_wl_wave 1.6s ease-in-out infinite;
+    animation-delay: calc(var(--wl-i, 0) * 80ms);
+}
+
+@keyframes o_wl_wave {
+    0%, 60%, 100% { transform: none; }
+    30%           { transform: translateY(-.3em); }
+}
+
+// -- Gradient Flow: the colour flows through the text ------------------------
+.o_wl_anim_gradient {
+    background-image: linear-gradient(90deg,
+        var(--wl-color, #6f42c1),
+        #e83e8c,
+        #fd7e14,
+        var(--wl-color, #6f42c1));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: o_wl_gradient 4s linear infinite;
+}
+
+@keyframes o_wl_gradient {
+    from { background-position: 0 0; }
+    to   { background-position: 100% 0; }
+}
+
+// Visitors who asked their system for less motion get the static brand.
+@media (prefers-reduced-motion: reduce) {
+    .o_wl_brand,
+    .o_wl_brand .o_wl_char {
+        animation: none !important;
+        clip-path: none !important;
+    }
+}

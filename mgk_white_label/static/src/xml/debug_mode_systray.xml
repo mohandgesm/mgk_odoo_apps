@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="mgk_white_label.DebugModeSystray">
+        <div class="o_wl_debug_systray d-none d-md-flex align-items-center">
+            <button type="button"
+                    class="o_wl_debug_systray_btn d-flex align-items-center justify-content-center"
+                    t-att-class="{ 'o-active': isEnabled, 'o-assets': isAssets }"
+                    t-att-data-debug-mode="mode"
+                    t-att-title="title"
+                    t-att-aria-pressed="isEnabled"
+                    aria-label="Developer mode"
+                    t-on-click="onClick">
+                <!-- A "</>" glyph, deliberately unlike the bug icon that Odoo's own
+                     developer-tools menu shows once the mode is on. Single colour, so
+                     the states below tint it. -->
+                <svg class="o_wl_debug_systray_icon" viewBox="0 0 24 24" width="17" height="17"
+                     fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                    <polyline points="8.5 7 4 12 8.5 17"/>
+                    <polyline points="15.5 7 20 12 15.5 17"/>
+                    <line x1="13.5" y1="5" x2="10.5" y2="19"/>
+                </svg>
+                <!-- Second dot only in the assets flavour, so the three states stay
+                     apart for anyone who cannot tell the colours apart. -->
+                <span class="o_wl_debug_systray_dots" aria-hidden="true">
+                    <span class="o_wl_debug_systray_dot"/>
+                    <span t-if="isAssets" class="o_wl_debug_systray_dot"/>
+                </span>
+            </button>
+        </div>
+    </t>
+
+</templates>

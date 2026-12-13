@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The printed receipt: "Powered by <brand>" on paper, so no animation. -->
+    <t t-name="mgk_white_label_pos.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-receipt-order-data')]/p[1]" position="replace">
+            <p class="o_wl_receipt_brand">Powered by <t t-esc="props.data.headerData.company.wl_brand_label || props.data.headerData.company.name"/></p>
+        </xpath>
+    </t>
+
+</templates>

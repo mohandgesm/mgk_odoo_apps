@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- The POS tab: "<brand> POS" and the company favicon, instead of "Odoo POS".
+         The brand is the one of the company that owns the till (the
+         controller passes pos_config_id), not the user's current company. -->
+    <template id="pos_index_brand" inherit_id="point_of_sale.index" name="White Label: POS Tab">
+        <xpath expr="//head/title" position="before">
+            <t t-set="wl_company" t-value="pos_config_id and request.env['pos.config'].sudo().browse(pos_config_id).company_id or res_company"/>
+            <t t-set="wl_head" t-value="wl_company and wl_company._wl_head() or {}"/>
+        </xpath>
+        <xpath expr="//head/title" position="replace">
+            <title t-if="wl_head.get('title')" t-esc="'%s POS' % wl_head['title']"/>
+            <title t-else="">Odoo POS</title>
+        </xpath>
+        <xpath expr="//head/link[@rel='icon']" position="attributes">
+            <attribute name="t-att-href">wl_head.get('favicon') or '/point_of_sale/static/src/img/favicon.ico'</attribute>
+        </xpath>
+    </template>
+</odoo>

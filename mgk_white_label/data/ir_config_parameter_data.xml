@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Every interface switch starts switched on. A boolean config_parameter
+        deletes its key - and with it this xmlid - when unticked, so "on" has to
+        be written here. noupdate leaves a switch alone at upgrade, and
+        forcecreate="0" stops the upgrade from recreating one the administrator
+        turned off.
+    -->
+    <data noupdate="1">
+        <record id="param_browser_title" model="ir.config_parameter" forcecreate="0">
+            <field name="key">mgk_white_label.browser_title</field>
+            <field name="value">True</field>
+        </record>
+        <record id="param_clean_user_menu" model="ir.config_parameter" forcecreate="0">
+            <field name="key">mgk_white_label.clean_user_menu</field>
+            <field name="value">True</field>
+        </record>
+        <record id="param_debug_systray" model="ir.config_parameter" forcecreate="0">
+            <field name="key">mgk_white_label.debug_systray</field>
+            <field name="value">True</field>
+        </record>
+        <record id="param_lang_systray" model="ir.config_parameter" forcecreate="0">
+            <field name="key">mgk_white_label.lang_systray</field>
+            <field name="value">True</field>
+        </record>
+        <record id="param_mail_footer" model="ir.config_parameter" forcecreate="0">
+            <field name="key">mgk_white_label.mail_footer</field>
+            <field name="value">True</field>
+        </record>
+    </data>
+</odoo>

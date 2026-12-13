@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Both "Powered by" badges of the customer display: the brand replaces
+         the Odoo logo. -->
+    <t t-name="mgk_white_label_pos.CustomerDisplay" t-inherit="point_of_sale.CustomerDisplay" t-inherit-mode="extension">
+        <xpath expr="//OdooLogo[@monochrome='true']" position="replace">
+            <span class="o_wl_display_brand fw-bold" style="margin-inline-start: .3em" t-esc="session.wl_brand_label"/>
+        </xpath>
+        <xpath expr="//OdooLogo" position="replace">
+            <span class="o_wl_display_brand fw-bold" style="margin-inline-start: .3em" t-esc="session.wl_brand_label"/>
+        </xpath>
+    </t>
+
+</templates>

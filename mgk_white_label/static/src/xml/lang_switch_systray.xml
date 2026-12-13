@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mgk_white_label.LangSwitchSystray">
+        <!-- Read the getters once: each rebuilds its result on every call. The
+             names differ from the getters', or t-set would assign to the
+             component and trip over a property that has no setter. -->
+        <t t-set="otherLang" t-value="other"/>
+        <t t-set="currentLang" t-value="current"/>
+        <div t-if="otherLang" class="o_wl_lang_systray d-none d-md-flex align-items-center">
+            <button type="button"
+                    class="o_wl_lang_systray_btn d-flex align-items-center justify-content-center"
+                    t-att-data-lang="otherLang.code"
+                    t-att-title="switchTitle(otherLang)"
+                    t-att-aria-label="switchTitle(otherLang)"
+                    t-att-disabled="state.switching"
+                    t-on-click="() => this.switchTo(otherLang.code)">
+                <t t-call="mgk_white_label.LangSwitchSystray.Globe"/>
+                <span class="o_wl_lang_systray_label" t-esc="otherLang.short"/>
+            </button>
+        </div>
+        <div t-elif="isDropdown" class="o_wl_lang_systray d-none d-md-flex align-items-center">
+            <Dropdown position="'bottom-end'" menuClass="'o_wl_lang_systray_menu'">
+                <button type="button"
+                        class="o_wl_lang_systray_btn d-flex align-items-center justify-content-center"
+                        title="Change the interface language"
+                        aria-label="Change the interface language"
+                        t-att-disabled="state.switching">
+                    <t t-call="mgk_white_label.LangSwitchSystray.Globe"/>
+                    <span t-if="currentLang" class="o_wl_lang_systray_label" t-esc="currentLang.short"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem t-foreach="state.languages" t-as="lang" t-key="lang.code"
+                                  class="{ 'o_wl_lang_item': true, 'active': lang.code === currentLang?.code }"
+                                  attrs="{ 'data-lang': lang.code, 'lang': lang.code.replace('_', '-') }"
+                                  onSelected="() => this.switchTo(lang.code)">
+                        <span class="o_wl_lang_item_name" t-esc="lang.name"/>
+                        <i t-if="lang.code === currentLang?.code" class="fa fa-check ms-auto ps-3" aria-hidden="true"/>
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+    <!-- A globe, so the code beside it reads as a language. Single colour, tinted
+         by the navbar entry colour like its neighbours. -->
+    <t t-name="mgk_white_label.LangSwitchSystray.Globe">
+        <svg class="o_wl_lang_systray_icon" viewBox="0 0 24 24" width="15" height="15"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/>
+        </svg>
+    </t>
+
+</templates>

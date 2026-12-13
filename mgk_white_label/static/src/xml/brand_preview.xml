@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mgk_white_label.BrandPreview">
+        <div class="o_wl_brand_preview mt-2 px-3 py-2 border rounded text-center small text-muted"
+             aria-live="polite">
+            <span class="o_wl_brand_preview_caption d-block mb-1">Preview</span>
+            <span t-key="renderKey">Powered by <span dir="auto" t-attf-class="o_wl_brand o_wl_anim_{{ animation }}"
+                t-att-style="style"><t t-if="animation === 'wave'"><span t-foreach="chunks" t-as="chunk" t-key="chunk_index" class="o_wl_char" t-attf-style="--wl-i: {{ chunk_index }}" t-esc="chunk"/></t><t t-else="" t-esc="label"/></span></span>
+        </div>
+    </t>
+
+</templates>

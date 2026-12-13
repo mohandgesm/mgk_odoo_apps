@@ -1,0 +1,317 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mgk_white_label
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261015\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 11:13+0000\n"
+"PO-Revision-Date: 2026-12-13 11:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_lang_systray
+msgid ""
+"A button in the top bar for every user, to change the interface language in "
+"one click."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_debug_systray
+msgid ""
+"A button in the top bar, for administrators only: click for developer mode, "
+"double click for developer mode with assets."
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/js/debug_mode_systray.js:0
+msgid "Activate the developer mode — double click for assets"
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid "Brand"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_company__wl_brand_animation
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_brand_animation
+msgid "Brand Animation"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_company__wl_brand_color
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_brand_color
+msgid "Brand Colour"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_company__wl_favicon
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_favicon
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid "Brand Favicon"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_company__wl_brand_url
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_brand_url
+msgid "Brand Link"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_company__wl_brand_name
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_brand_name
+msgid "Brand Name"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_mail_footer
+msgid "Brand in E-mails"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_browser_title
+msgid "Brand in the Browser Tab"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/xml/lang_switch_systray.xml:0
+msgid "Change the interface language"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_company__wl_brand_color
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_brand_color
+msgid "Colour of the brand text. Leave empty to follow the surrounding text."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model,name:mgk_white_label.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid "Company name"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model,name:mgk_white_label.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_debug_systray
+msgid "Developer Mode Button"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/xml/debug_mode_systray.xml:0
+msgid "Developer mode"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/js/debug_mode_systray.js:0
+msgid ""
+"Developer mode with assets — click to leave, double click for plain "
+"developer mode"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/js/debug_mode_systray.js:0
+msgid "Developer mode — click to leave, double click for assets"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_company__wl_brand_label
+msgid "Displayed Brand"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields.selection,name:mgk_white_label.selection__res_company__wl_brand_animation__fade
+msgid "Fade In"
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid ""
+"For administrators: click for developer mode, double click for developer "
+"mode with assets."
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid "For every user: change the interface language in one click."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields.selection,name:mgk_white_label.selection__res_company__wl_brand_animation__glow
+msgid "Glow"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields.selection,name:mgk_white_label.selection__res_company__wl_brand_animation__gradient
+msgid "Gradient Flow"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model,name:mgk_white_label.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_clean_user_menu
+msgid "Hide Odoo Links in the User Menu"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_company__wl_favicon
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_favicon
+msgid "Icon shown in the browser tab. Leave empty to keep the default icon."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,field_description:mgk_white_label.field_res_config_settings__wl_lang_systray
+msgid "Language Switch"
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.login_layout_brand
+msgid "Manage Databases"
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.brand_mark
+msgid "Odoo"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model,name:mgk_white_label.model_mail_mail
+msgid "Outgoing Mails"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/xml/brand_preview.xml:0
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.login_layout_brand
+msgid "Powered by"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/xml/brand_preview.xml:0
+msgid "Preview"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_clean_user_menu
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid ""
+"Remove Documentation, Support and My Odoo.com Account from the user menu."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_mail_footer
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid ""
+"Replace the \"Powered by Odoo\" link at the bottom of outgoing e-mails with "
+"the brand of the sending company."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields.selection,name:mgk_white_label.selection__res_company__wl_brand_animation__shimmer
+msgid "Shimmer"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_browser_title
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid "Show the brand instead of \"Odoo\" in the title of the browser tab."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_company__wl_brand_name
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_brand_name
+msgid ""
+"Shown as \"Powered by <brand>\" in place of Odoo. Leave empty to use the "
+"company name."
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid ""
+"Shown as \"Powered by\" your brand in place of Odoo: login page, portal, "
+"website, e-mails."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields.selection,name:mgk_white_label.selection__res_company__wl_brand_animation__none
+msgid "Static"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-javascript
+#: code:addons/mgk_white_label/static/src/js/lang_switch_systray.js:0
+msgid "Switch the interface to %s"
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-python
+#: code:addons/mgk_white_label/models/res_company.py:0
+msgid "The brand colour of %s must be a hex colour such as #1A73E8."
+msgstr ""
+
+#. module: mgk_white_label
+#. odoo-python
+#: code:addons/mgk_white_label/models/res_company.py:0
+msgid "The brand link of %s must start with http:// or https://."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_company__wl_brand_label
+msgid "The brand name, or the company name when no brand name is set."
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid ""
+"The icon of the browser tab, on the login page, the portal and the back "
+"office."
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields.selection,name:mgk_white_label.selection__res_company__wl_brand_animation__typewriter
+msgid "Typewriter"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields.selection,name:mgk_white_label.selection__res_company__wl_brand_animation__wave
+msgid "Wave"
+msgstr ""
+
+#. module: mgk_white_label
+#: model:ir.model.fields,help:mgk_white_label.field_res_company__wl_brand_url
+#: model:ir.model.fields,help:mgk_white_label.field_res_config_settings__wl_brand_url
+msgid "Where the brand links to. Leave empty for plain text without a link."
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid "White Label"
+msgstr ""
+
+#. module: mgk_white_label
+#: model_terms:ir.ui.view,arch_db:mgk_white_label.res_config_settings_view_form
+msgid "https://www.example.com"
+msgstr ""

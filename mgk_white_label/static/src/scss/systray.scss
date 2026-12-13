@@ -1,0 +1,99 @@
+// Top-bar buttons: developer mode and language switch.
+
+.o_wl_debug_systray {
+    .o_wl_debug_systray_btn {
+        position: relative;
+        height: 100%;
+        padding: 0 ($o-navbar-entry-padding-h * 0.5);
+        border: 0;
+        background: transparent;
+        // The navbar sets no colour of its own, so `inherit` would fall back to
+        // the body's dark text and vanish against $o-navbar-background.
+        color: var(--NavBar-entry-color, #{$o-navbar-entry-color});
+        opacity: .65;
+        // A double click is a shortcut here, not a text selection.
+        user-select: none;
+
+        &:hover,
+        &:focus {
+            color: var(--NavBar-entry-color--hover, #{$o-navbar-entry-color--hover});
+            background: var(--NavBar-entry-backgroundColor--hover, #{$o-navbar-entry-bg--hover});
+            opacity: 1;
+        }
+
+        &.o-active {
+            opacity: 1;
+        }
+
+        &.o-assets {
+            color: $warning;
+        }
+    }
+
+    .o_wl_debug_systray_dots {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        display: flex;
+        gap: 2px;
+        transform: translateX(-50%);
+    }
+
+    .o_wl_debug_systray_dot {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: currentColor;
+        // Off: no indicator at all, so the dots only ever mean "mode is on".
+        opacity: 0;
+    }
+
+    .o-active .o_wl_debug_systray_dot {
+        opacity: 1;
+    }
+}
+
+.o_wl_lang_systray {
+    .o_wl_lang_systray_btn {
+        gap: 4px;
+        height: 100%;
+        padding: 0 ($o-navbar-entry-padding-h * 0.5);
+        border: 0;
+        background: transparent;
+        // The navbar sets no colour of its own, so `inherit` would fall back to
+        // the body's dark text and vanish against $o-navbar-background.
+        color: var(--NavBar-entry-color, #{$o-navbar-entry-color});
+        opacity: .65;
+        // The label is a control, not a piece of text to select.
+        user-select: none;
+
+        &:hover,
+        &:focus {
+            color: var(--NavBar-entry-color--hover, #{$o-navbar-entry-color--hover});
+            background: var(--NavBar-entry-backgroundColor--hover, #{$o-navbar-entry-bg--hover});
+            opacity: 1;
+        }
+
+        &:disabled {
+            // Mid-switch the page is about to reload; no second click.
+            pointer-events: none;
+        }
+    }
+
+    .o_wl_lang_systray_label {
+        // A code, so it keeps its Latin reading order in the Arabic interface.
+        direction: ltr;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: .5px;
+    }
+}
+
+.o_wl_lang_systray_menu {
+    .o_wl_lang_item {
+        display: flex;
+        align-items: center;
+        min-width: 10rem;
+    }
+}

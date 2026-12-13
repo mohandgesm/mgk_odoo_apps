@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mgk.white.label</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="White Label" name="mgk_white_label_container" groups="base.group_system">
+                    <setting id="mgk_wl_brand" string="Brand" company_dependent="1"
+                             help="Shown as &quot;Powered by&quot; your brand in place of Odoo: login page, portal, website, e-mails.">
+                        <field name="company_name" invisible="1"/>
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="wl_brand_name" class="col-lg-4 o_light_label"/>
+                                <field name="wl_brand_name" class="col-lg-8"
+                                       placeholder="Company name"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="wl_brand_url" class="col-lg-4 o_light_label"/>
+                                <field name="wl_brand_url" class="col-lg-8" widget="url"
+                                       placeholder="https://www.example.com"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="wl_brand_color" class="col-lg-4 o_light_label"/>
+                                <field name="wl_brand_color" class="col-lg-8" widget="color"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="wl_brand_animation" class="col-lg-4 o_light_label"/>
+                                <field name="wl_brand_animation" class="col-lg-8"/>
+                            </div>
+                            <widget name="wl_brand_preview"/>
+                        </div>
+                    </setting>
+                    <setting id="mgk_wl_favicon" string="Brand Favicon" company_dependent="1"
+                             help="The icon of the browser tab, on the login page, the portal and the back office.">
+                        <field name="wl_favicon" widget="image" class="o_wl_favicon_field"
+                               options="{'size': [32, 32]}"/>
+                    </setting>
+                    <setting id="mgk_wl_browser_title" help="Show the brand instead of &quot;Odoo&quot; in the title of the browser tab.">
+                        <field name="wl_browser_title"/>
+                    </setting>
+                    <setting id="mgk_wl_clean_user_menu" help="Remove Documentation, Support and My Odoo.com Account from the user menu.">
+                        <field name="wl_clean_user_menu"/>
+                    </setting>
+                    <setting id="mgk_wl_mail_footer" help="Replace the &quot;Powered by Odoo&quot; link at the bottom of outgoing e-mails with the brand of the sending company.">
+                        <field name="wl_mail_footer"/>
+                    </setting>
+                    <setting id="mgk_wl_debug_systray" help="For administrators: click for developer mode, double click for developer mode with assets.">
+                        <field name="wl_debug_systray"/>
+                    </setting>
+                    <setting id="mgk_wl_lang_systray" help="For every user: change the interface language in one click.">
+                        <field name="wl_lang_systray"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
